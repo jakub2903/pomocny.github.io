@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packer - Aplikacja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="app-loading-overlay" id="appLoadingOverlay">
+        <div class="loading-animation">
+            <div class="loading-spinner-large"></div>
+            <div class="loading-text">Ładowanie aplikacji...</div>
+            <div class="loading-subtext">Przywracanie danych podróży</div>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hamburger Menu Button (Mobile) -->
+    <button class="hamburger-btn" id="hamburgerBtn">
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar__header">
+            <h3>🗂️ Filtry</h3>
+            <button class="sidebar__close" id="sidebarClose">✕</button>
+        </div>
+        <div class="sidebar__content">
+            <div class="category-filter" id="categoryFilter">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+        </div>
+        <div class="sidebar__actions">
+            <button class="btn-clear-all" id="clearAllBtn">Wyczyść wszystko</button>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout" id="mainLayout">
+        <!-- Header -->
+        <div class="header">
+            <!-- Header Controls (Settings Button) -->
+            <div class="header-controls">
+                <button class="settings-btn" id="settingsBtn" title="Ustawienia">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="container">
+                <!-- Trip title -->
+                <div class="trip-title">
+                    <h1 class="trip-title__text" id="tripTitle">🌍 Zaplanuj swoją podróż</h1>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0% spakowane</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <div class="container">
+                <div class="items-container" id="itemsContainer">
+                    <!-- Items will be populated by JavaScript -->
+                    <div class="empty-message">
+                        <h3>👋 Witaj w Travel Packer!</h3>
+                        <p>Zacznij od dodania przedmiotów do swojej listy podróży.</p>
+                        <p>Kliknij przycisk <strong>"+"</strong> aby dodać pierwszy przedmiot.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Add Button -->
+    <button class="add-item-btn" id="addItemBtn">
+        <div class="add-item-btn__icon">+</div>
+        <div class="add-item-btn__text">Dodaj</div>
+    </button>
+
+    <!-- Travel Plan Modal -->
+    <div class="modal hidden" id="travelPlanModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--large">
+            <div class="modal__header">
+                <h3>🌍 Zaplanuj podróż</h3>
+                <button class="modal__close">×</button>
+            </div>
+            <div class="modal__body">
+                <!-- Destination Search -->
+                <div class="form-group">
+                    <label for="destinationInput" class="form-label">Dokąd podróżujesz?</label>
+                    <div class="destination-input-container">
+                        <input type="text" id="destinationInput" class="destination-input" 
+                               placeholder="Wpisz miasto, hotel lub atrakcję...">
+                        <div class="maps-attribution" id="mapsAttribution">
+                            <span class="maps-icon">🗺️</span>
+                            <span>Ładowanie Google Places API...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Destination -->
+                <div class="destination-card hidden" id="selectedDestination">
+                    <div class="destination-header">
+                        <div class="destination-photo" id="destinationPhoto">
+                            <div class="destination-photo-placeholder">🏢</div>
+                        </div>
+                        <div class="destination-info">
+                            <h4 class="destination-name" id="destinationName">
+                                Nazwa miejsca
+                                <span class="edit-destination-btn">✏️</span>
+                            </h4>
+                            <p class="destination-address" id="destinationAddress">Dokładny adres</p>
+                            <div class="destination-meta">
+                                <span class="destination-type" id="destinationType">Miasto</span>
+                                <span class="destination-flag" id="destinationFlag">🏴</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enterprise Details -->
+                    <div class="destination-details">
+                        <div class="destination-rating hidden" id="destinationRating">
+                            <span class="rating-stars" id="ratingStars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text" id="ratingText">4.5 (120 opinii)</span>
+                        </div>
+
+                        <div class="destination-contact hidden" id="destinationContact">
+                            <div class="contact-item hidden" id="destinationPhone">
+                                <span class="contact-icon">📞</span>
+                                <span class="contact-text">+48 22 123 456</span>
+                            </div>
+                            <div class="contact-item hidden" id="destinationWebsite">
+                                <span class="contact-icon">🌐</span>
+                                <a href="#" class="contact-link" target="_blank">Strona internetowa</a>
+                            </div>
+                        </div>
+
+                        <div class="destination-hours hidden" id="destinationHours">
+                            <span class="hours-icon">🕒</span>
+                            <span id="hoursText">Otwarte: 9:00-18:00</span>
+                        </div>
+
+                        <div class="destination-types hidden" id="destinationTypes">
+                            <!-- Place types will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Photo Gallery -->
+                    <div class="destination-photos hidden" id="destinationPhotos">
+                        <div class="photos-container" id="photosContainer">
+                            <!-- Photos will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Details -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tripDuration" class="form-label">Na ile dni?</label>
+                        <input type="number" id="tripDuration" class="form-control" min="1" max="365" value="7">
+                    </div>
+                    <div class="form-group">
+                        <label for="tripDate" class="form-label">Data wyjazdu</label>
+                        <input type="date" id="tripDate" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="returnDate" class="form-label">Data powrotu</label>
+                        <input type="date" id="returnDate" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Transport Selection -->
+                <div class="form-group">
+                    <label class="form-label">Sposób transportu</label>
+                    <div class="transport-selection">
+                        <div class="transport-option">
+                            <input type="radio" name="transport" value="car" id="transportCar" class="transport-radio">
+                            <label for="transportCar" class="transport-icon">
+                                <div class="transport-emoji">🚗</div>
+                                <div class="transport-label">Samochód</div>
+                            </label>
+                        </div>
+                        <div class="transport-option">
+                            <input type="radio" name="transport" value="plane" id="transportPlane" class="transport-radio">
+                            <label for="transportPlane" class="transport-icon">
+                                <div class="transport-emoji">✈️</div>
+                                <div class="transport-label">Samolot</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flight Details (shown when plane is selected) -->
+                <div class="flight-info hidden" id="flightInfo">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departureTime" class="form-label">Godzina wylotu</label>
+                            <input type="time" id="departureTime" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="flightNumber" class="form-label">Numer lotu</label>
+                            <input type="text" id="flightNumber" class="form-control" placeholder="np. LO123">
+                        </div>
+                    </div>
+
+                    <div class="flight-details" id="flightDetails">
+                        <div class="flight-detail">
+                            <div class="label">Lot:</div>
+                            <div class="value" id="flightNumberDisplay">-</div>
+                        </div>
+                        <div class="flight-detail">
+                            <div class="label">Wylot:</div>
+                            <div class="value" id="departureDisplay">-</div>
+                        </div>
+                        <div class="flight-detail">
+                            <div class="label">Godzina:</div>
+                            <div class="value" id="timeDisplay">-</div>
+                        </div>
+                        <div class="flight-detail">
+                            <div class="label">Status:</div>
+                            <div class="value" id="statusDisplay">Planowany</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button type="button" class="btn btn--outline modal__close">Anuluj</button>
+                <button type="button" class="btn btn--primary" id="saveTravelPlan">Zapisz plan podróży</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal hidden" id="addItemModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Dodaj nowy przedmiot</h3>
+                <button class="modal__close">×</button>
+            </div>
+            <div class="modal__body">
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label for="itemName" class="form-label">Nazwa przedmiotu</label>
+                        <input type="text" id="itemName" class="form-control" placeholder="np. Koszula" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemCategory" class="form-label">Kategoria</label>
+                        <select id="itemCategory" class="form-control" required>
+                            <option value="">Wybierz kategorię</option>
+                            <option value="Dokumenty">Dokumenty</option>
+                            <option value="Ubrania">Ubrania</option>
+                            <option value="Elektronika">Elektronika</option>
+                            <option value="Kosmetyki">Kosmetyki</option>
+                            <option value="Akcesoria">Akcesoria</option>
+                            <option value="Obuwie">Obuwie</option>
+                            <option value="Medyczne">Medyczne</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemQuantity" class="form-label">Ilość potrzebna</label>
+                        <input type="number" id="itemQuantity" class="form-control" min="1" max="99" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemImage" class="form-label">Zdjęcie (opcjonalnie)</label>
+                        <button type="button" class="btn btn--outline" id="selectImageBtn">Wybierz zdjęcie</button>
+                        <div class="image-preview hidden" id="imagePreview">
+                            <img src="" alt="Preview" id="previewImage">
+                            <button type="button" class="image-remove-btn" id="removeImageBtn">×</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button type="button" class="btn btn--outline modal__close">Anuluj</button>
+                <button type="submit" class="btn btn--primary" form="addItemForm" id="addItemSubmit">Dodaj przedmiot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Selection Modal -->
+    <div class="modal hidden" id="imageSelectionModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Wybierz zdjęcie</h3>
+                <button class="modal__close">×</button>
+            </div>
+            <div class="modal__body">
+                <div class="image-options">
+                    <button type="button" class="btn btn--outline" id="imageUrlBtn">Podaj URL zdjęcia</button>
+                    <button type="button" class="btn btn--outline" id="galleryBtn">Wybierz z galerii</button>
+                </div>
+
+                <div class="form-group hidden" id="urlInputGroup">
+                    <label for="imageUrl" class="form-label">URL zdjęcia</label>
+                    <input type="url" id="imageUrl" class="form-control" placeholder="https://example.com/image.jpg">
+                    <button type="button" class="btn btn--primary" id="confirmUrlBtn">Potwierdź URL</button>
+                </div>
+
+                <div class="gallery-grid hidden" id="galleryGrid">
+                    <!-- Gallery images will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal hidden" id="deleteModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Usuń przedmiot</h3>
+                <button class="modal__close">×</button>
+            </div>
+            <div class="modal__body">
+                <p>Czy na pewno chcesz usunąć ten przedmiot z listy?</p>
+            </div>
+            <div class="modal__footer">
+                <button type="button" class="btn btn--outline modal__close">Anuluj</button>
+                <button type="button" class="btn btn--primary" id="confirmDeleteBtn">Usuń</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal settings-modal hidden" id="settingsModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>⚙️ Ustawienia</h3>
+                <button class="modal__close">×</button>
+            </div>
+            <div class="modal__body">
+                <!-- User Info Section -->
+                <div class="settings-section">
+                    <h4 class="settings-section-title">👤 Informacje o użytkowniku</h4>
+                    <div class="settings-user-info" id="settingsUserInfo">
+                        <div class="user-avatar">
+                            <div class="avatar-placeholder" id="userInitials">JK</div>
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">Jan Kowalski</div>
+                            <div class="user-email" id="userEmail">jan@example.com</div>
+                            <div class="settings-account-actions">
+                                <button class="settings-data-btn--logout" id="logoutBtn">
+                                    <span>🚪</span> Wyloguj się
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management Section -->
+                <div class="settings-section">
+                    <h4 class="settings-section-title">📊 Dane aplikacji</h4>
+                    
+                    <div class="settings-data-status" id="settingsDataStatus">
+                        <div class="status-item">
+                            <span class="status-label">Liczba przedmiotów:</span>
+                            <span class="status-value" id="itemsCount">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Plan podróży:</span>
+                            <span class="status-value" id="travelPlanStatus">Brak</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Ostatni zapis:</span>
+                            <span class="status-value" id="lastSaved">Nigdy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Info Section -->
+                <div class="settings-section">
+                    <h4 class="settings-section-title">ℹ️ O aplikacji</h4>
+                    <div class="settings-info">
+                        <div class="info-item">
+                            <span class="info-label">Wersja:</span>
+                            <span class="info-value">Travel Packer v2.5.0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Utworzono:</span>
+                            <span class="info-value">25.08.2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Funkcje:</span>
+                            <span class="info-value">Multi-user, Auto-save, Dark Mode</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

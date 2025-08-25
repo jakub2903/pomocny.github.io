@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packer - Logowanie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <!-- Background -->
+        <div class="auth-background">
+            <div class="bg-gradient"></div>
+            <div class="bg-pattern"></div>
+        </div>
+
+        <!-- Auth Container -->
+        <div class="auth-container">
+            <!-- Header -->
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="auth-logo-icon">🧳</div>
+                    <h1 class="auth-logo-text">Travel Packer</h1>
+                    <p class="auth-subtitle">Organizuj swoje podróże profesjonalnie</p>
+                </div>
+            </div>
+
+            <!-- Forms Container -->
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <div class="auth-form active" id="loginForm">
+                    <h2 class="form-title">Zaloguj się</h2>
+                    <p class="form-subtitle">Wprowadź swoje dane aby kontynuować</p>
+                    
+                    <form id="loginFormFields">
+                        <div class="form-group">
+                            <label for="loginUsername" class="form-label">Nazwa użytkownika lub email</label>
+                            <div class="input-container">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="loginUsername" class="auth-input" placeholder="jan.kowalski" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Hasło</label>
+                            <div class="input-container">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle" id="loginPasswordToggle">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Zapamiętaj mnie</span>
+                            </label>
+                            <a href="#" class="forgot-password" id="forgotPasswordLink">Zapomniałeś hasła?</a>
+                        </div>
+
+                        <button type="submit" class="auth-btn btn--primary">
+                            <span class="btn-text">Zaloguj się</span>
+                            <span class="btn-loading hidden">
+                                <span class="loading-spinner"></span>
+                                Logowanie...
+                            </span>
+                        </button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Nie masz konta? <a href="#" class="switch-form" id="showRegisterForm">Utwórz konto</a></p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form" id="registerForm">
+                    <h2 class="form-title">Utwórz konto</h2>
+                    <p class="form-subtitle">Wypełnij formularz aby założyć nowe konto</p>
+                    
+                    <form id="registerFormFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="registerFirstName" class="form-label">Imię</label>
+                                <input type="text" id="registerFirstName" class="auth-input" placeholder="Jan" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerLastName" class="form-label">Nazwisko</label>
+                                <input type="text" id="registerLastName" class="auth-input" placeholder="Kowalski" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerUsername" class="form-label">Nazwa użytkownika</label>
+                            <div class="input-container">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="registerUsername" class="auth-input" placeholder="jan.kowalski" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail" class="form-label">Email</label>
+                            <div class="input-container">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="registerEmail" class="auth-input" placeholder="jan@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword" class="form-label">Hasło</label>
+                            <div class="input-container">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="registerPassword" class="auth-input" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle" id="registerPasswordToggle">👁️</button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill"></div>
+                                </div>
+                                <div class="strength-text">Wprowadź hasło</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPasswordConfirm" class="form-label">Potwierdź hasło</label>
+                            <div class="input-container">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="registerPasswordConfirm" class="auth-input" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="acceptTerms" required>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Akceptuję regulamin</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="auth-btn btn--primary">
+                            <span class="btn-text">Utwórz konto</span>
+                            <span class="btn-loading hidden">
+                                <span class="loading-spinner"></span>
+                                Tworzenie...
+                            </span>
+                        </button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Masz już konto? <a href="#" class="switch-form" id="showLoginForm">Zaloguj się</a></p>
+                    </div>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div class="auth-form" id="forgotForm">
+                    <h2 class="form-title">Resetuj hasło</h2>
+                    <p class="form-subtitle">Podaj adres email aby otrzymać link resetujący hasło</p>
+                    
+                    <form id="forgotFormFields">
+                        <div class="form-group">
+                            <label for="forgotEmail" class="form-label">Email</label>
+                            <div class="input-container">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="forgotEmail" class="auth-input" placeholder="jan@example.com" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="auth-btn btn--primary">
+                            <span class="btn-text">Wyślij link</span>
+                            <span class="btn-loading hidden">
+                                <span class="loading-spinner"></span>
+                                Wysyłanie...
+                            </span>
+                        </button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Pamiętasz hasło? <a href="#" class="switch-form" id="backToLogin">Zaloguj się</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="auth-footer">
+                <div class="auth-version">Travel Packer v2.5.0</div>
+                <div class="auth-features">
+                    <span class="feature-item">🔐 Bezpieczne</span>
+                    <span class="feature-item">☁️ Auto-save</span>
+                    <span class="feature-item">📱 Responsywne</span>
+                    <span class="feature-item">🌙 Dark Mode</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Users Panel -->
+        <div class="demo-users">
+            <h4>🧪 Demo konta:</h4>
+            <div class="demo-user-list">
+                <button class="demo-user-btn" data-username="jan.kowalski" data-password="haslo123">jan.kowalski</button>
+                <button class="demo-user-btn" data-username="anna.nowak" data-password="haslo123">anna.nowak</button>
+                <button class="demo-user-btn" data-username="admin" data-password="admin">admin</button>
+            </div>
+            <p class="demo-note">Kliknij aby wypełnić formularz</p>
+        </div>
+    </div>
+
+    <!-- Loading Animation -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-animation">
+            <div class="loading-spinner-large"></div>
+            <div class="loading-text">Logowanie...</div>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="login.js"></script>
+</body>
+</html>
